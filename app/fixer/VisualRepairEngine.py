@@ -14,6 +14,7 @@ from app.generation.comfyui.launcher import start_comfyui, stop_comfyui
 from app.generation.comfyui.pipeline import ComfyUIClient
 from app.generation.comfyui.workflow import ComfyUIWorkflow
 from app.generation.image_generator import imageGenerationService, save_comfyui_image
+from app.paths import SESSIONS_DIR, WORKFLOWS_DIR
 from app.visual.visualPrompt import VisualPlanner
 from app.visualQA.data_models import CarouselQAResult, QAStatus
 from app.visualQA.service import VisualQAServiceManager
@@ -21,7 +22,7 @@ from app.visualQA.service import VisualQAServiceManager
 
 class VisualRepairEngine:
     def __init__(self, qa_service: VisualQAServiceManager, asset_getter: AssetGetter, fixer: RepairEngine, model_name: str = "qwen3:8b", ollama_client: OllamaClient = None,
-                 session_path: str = r"D:\ProgramData\ARCArticleGeneration\carousel_sessions", transformer_handler: TransformerHandler = TransformerHandler()):
+                 session_path: str = str(SESSIONS_DIR), transformer_handler: TransformerHandler = TransformerHandler()):
         self.qa_service = qa_service
         self.model_name = model_name
         self.client = ollama_client
@@ -132,7 +133,7 @@ class VisualRepairEngine:
         try:
             client = ComfyUIClient()
             workflow = ComfyUIWorkflow(
-                r"D:\ProgramData\ARCArticleGeneration\app\generation\comfyui\workflows\image_v0_2.json")
+                str(WORKFLOWS_DIR / "image_v0_2.json"))
 
             image_service = imageGenerationService(client, workflow)
             await client.wait_for_comfyui()
